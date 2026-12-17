@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: traffic-viewer
+
+Files: *
+Copyright: 2026 Marco Santos <marco.santos@waynext.com>
+License: Beerware
+
+License: Beerware
+ "THE BEER-WARE LICENSE" (Revision 42):
+ Marco Santos <marco.santos@waynext.com> wrote this file. As long as you retain
+ this notice you can do whatever you want with this stuff. If we meet some day,
+ and you think this stuff is worth it, you can buy me a beer in return.

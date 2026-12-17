@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+
+# Built with the Rust toolchain of the build image: Debian 12 ships rustc 1.63, too old for this code.
+export CARGO_HOME ?= $(CURDIR)/debian/cargo-home
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	cargo test --release --locked
+endif
+
+override_dh_auto_install:
+	install -Dm755 target/release/traffic-viewer debian/traffic-viewer/usr/bin/traffic-viewer
+
+override_dh_auto_clean:
+	rm -rf target debian/cargo-home
