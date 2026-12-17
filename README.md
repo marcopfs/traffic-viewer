@@ -2,15 +2,7 @@
 
 A terminal view of live Apache traffic. It follows one or more access logs and shows, as bars, the requests per second of each site and of each client IP, so you can tell at a glance which site is busiest or which IP is hammering the server.
 
-With `--max 10`:
-
-```
- Sites   IPs   3 Sites  8.8 req/s  (average of the last 5s, full bar = 10 req/s, Tab to switch, q to quit)
-
-www.alpha.pt                           5.0/s █████████████████████████
-beta.com                               3.2/s █████████████████
-beta.com.error                         0.6/s ███▍
-```
+![Sites panel](docs/sites.png)
 
 ## Usage
 
@@ -36,16 +28,13 @@ The Apache logs in `/var/log/apache2` are usually only readable by `root` and th
 
 ## Panels
 
-**Sites**: one row per log file, with its requests per second. The busiest site is drawn in red.
+**Sites**: one row per log file, with its requests per second, as in the screenshot above. The busiest site is drawn in red.
 
-**IPs**: one row per client IP, with its reverse DNS name in light grey and, on the line below in dark grey, the sites it requested in the last 60 seconds.
+**IPs**: one row per client IP. Below it, its reverse DNS name in light grey and the sites it requested in the last 60 seconds in dark grey.
 
-```
-8.8.8.8 dns.google                     5.9/s ██████████████████████████████
-  www.alpha.pt
-10.0.0.1                               1.0/s █████▍
-  www.alpha.pt
-```
+![IPs panel](docs/ips.png)
+
+The screenshots use made-up sites and `--max 20`.
 
 ## How it counts
 
@@ -76,7 +65,7 @@ The binary is written to `target/release/traffic-viewer`. A binary built on a ne
 This builds the package in a Debian 12 container (Docker required) and writes it to `dist/`. The same `.deb` installs on Debian 12 and 13:
 
 ```
-sudo apt install ./traffic-viewer_0.1.0_amd64.deb
+sudo apt install ./traffic-viewer_*_amd64.deb
 ```
 
 To release a new version, update `version` in `Cargo.toml` and add an entry to `debian/changelog` (`dch -v 0.2.0`).
