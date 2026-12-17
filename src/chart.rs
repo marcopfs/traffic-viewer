@@ -9,7 +9,7 @@ use crate::traffic::Row;
 
 const BAR_EIGHTHS: [char; 8] = [' ', '▏', '▎', '▍', '▌', '▋', '▊', '▉'];
 const RATE_WIDTH: usize = 9;
-/// Fits `alerts.waytrends.waynext.com.error`, so the column does not shift as rows appear.
+/// Fits a name such as `alerts.dashboard.example.com.error`, so the column does not shift as rows appear.
 const MIN_NAME_WIDTH: usize = 34;
 const SUBLINE_INDENT: &str = "  ";
 

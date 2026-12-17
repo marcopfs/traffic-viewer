@@ -1,7 +1,7 @@
 Source: traffic-viewer
 Section: admin
 Priority: optional
-Maintainer: Marco Santos <marco.santos@waynext.com>
+Maintainer: Marco Santos <me@marcosantos.me>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.6.2
 Rules-Requires-Root: no

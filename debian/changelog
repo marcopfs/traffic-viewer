@@ -2,10 +2,10 @@ traffic-viewer (0.1.1) unstable; urgency=medium
 
   * IPs panel: show the reverse DNS name on its own line below the IP.
 
- -- Marco Santos <marco.santos@waynext.com>  Thu, 17 Dec 2026 13:05:57 +0000
+ -- Marco Santos <me@marcosantos.me>  Thu, 17 Dec 2026 13:05:57 +0000
 
 traffic-viewer (0.1.0) unstable; urgency=medium
 
   * First package.
 
- -- Marco Santos <marco.santos@waynext.com>  Thu, 17 Dec 2026 10:38:43 +0000
+ -- Marco Santos <me@marcosantos.me>  Thu, 17 Dec 2026 10:38:43 +0000
