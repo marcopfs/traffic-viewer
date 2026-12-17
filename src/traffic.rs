@@ -7,7 +7,7 @@ const RATE_WINDOW_SECONDS: usize = 5;
 pub struct Row<'a> {
     pub name: &'a str,
     pub rate: f64,
-    /// Shown after the name, such as an IP's reverse DNS name.
+    /// Shown below the name, such as an IP's reverse DNS name.
     pub label: Option<&'a str>,
     /// Details seen with this key in the last `HISTORY_SECONDS`, sorted by name.
     pub details: Vec<&'a str>,

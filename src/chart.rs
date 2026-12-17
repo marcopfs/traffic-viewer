@@ -11,7 +11,7 @@ const BAR_EIGHTHS: [char; 8] = [' ', '▏', '▎', '▍', '▌', '▋', '▊', '
 const RATE_WIDTH: usize = 9;
 /// Fits `alerts.waytrends.waynext.com.error`, so the column does not shift as rows appear.
 const MIN_NAME_WIDTH: usize = 34;
-const DETAIL_INDENT: &str = "  ";
+const SUBLINE_INDENT: &str = "  ";
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum Panel {
@@ -79,45 +79,38 @@ pub fn draw(out: &mut impl Write, panel: Panel, rows: &[Row], max_rate: f64, err
     let last_line = height.saturating_sub(if error.is_some() { 2 } else { 1 });
     let mut y = 2;
     for (i, row) in rows.iter().enumerate() {
-        let lines = if row.details.is_empty() { 1 } else { 2 };
-        if y + lines - 1 > last_line {
+        let mut sublines = Vec::new();
+        if let Some(label) = row.label {
+            sublines.push((label.to_string(), Color::Grey));
+        }
+        if !row.details.is_empty() {
+            sublines.push((row.details.join(", "), Color::DarkGrey));
+        }
+        if y + sublines.len() > last_line {
             break;
         }
         let color = if i == 0 && row.rate > 0.0 { Color::Red } else { Color::Cyan };
         queue!(
             out,
             MoveTo(0, y as u16),
-            Print(fit(row.name, name_width))
-        )?;
-        let mut used = row.name.chars().count().min(name_width);
-        if let Some(label) = row.label {
-            let room = name_width.saturating_sub(used + 1);
-            if room > 0 {
-                let label = fit_ellipsis(label, room);
-                used += 1 + label.chars().count();
-                queue!(out, SetForegroundColor(Color::Grey), Print(format!(" {}", label)), ResetColor)?;
-            }
-        }
-        queue!(
-            out,
-            Print(format!("{:pad$} {:>7.1}/s ", "", row.rate, pad = name_width - used)),
+            Print(format!("{:<name_width$} {:>7.1}/s ", fit(row.name, name_width), row.rate)),
             SetForegroundColor(color),
             Print(bar(row.rate, max_rate, bar_width)),
             ResetColor,
             Clear(ClearType::UntilNewLine)
         )?;
-        if !row.details.is_empty() {
-            let details = format!("{}{}", DETAIL_INDENT, row.details.join(", "));
+        for (text, color) in sublines {
+            y += 1;
             queue!(
                 out,
-                MoveTo(0, (y + 1) as u16),
-                SetForegroundColor(Color::DarkGrey),
-                Print(fit(&details, width)),
+                MoveTo(0, y as u16),
+                SetForegroundColor(color),
+                Print(fit(&format!("{}{}", SUBLINE_INDENT, text), width)),
                 ResetColor,
                 Clear(ClearType::UntilNewLine)
             )?;
         }
-        y += lines;
+        y += 1;
     }
     queue!(out, MoveTo(0, y as u16), Clear(ClearType::FromCursorDown))?;
 
@@ -147,13 +140,4 @@ fn bar(value: f64, max: f64, width: usize) -> String {
 
 fn fit(text: &str, width: usize) -> String {
     text.chars().take(width).collect()
-}
-
-fn fit_ellipsis(text: &str, width: usize) -> String {
-    if text.chars().count() <= width {
-        return text.to_string();
-    }
-    let mut cut = fit(text, width.saturating_sub(1));
-    cut.push('…');
-    cut
 }
